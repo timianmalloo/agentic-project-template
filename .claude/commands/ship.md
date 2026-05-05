@@ -1,0 +1,1 @@
+Run build, tests, lint, and formatter in sequence. Report each result. If all are green, write a conventional commit message summarising the changes and ask before committing. If anything is red, stop and report the failure — do not commit.

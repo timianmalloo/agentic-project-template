@@ -1,0 +1,1 @@
+Re-run every check defined in CLAUDE.md (build, test, lint, format). Produce a verification report listing each check with PASS / FAIL / WARN and the relevant output. If any check fails, propose the fix but do not apply it without approval.

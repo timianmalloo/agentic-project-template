@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CFD Case",
+  "type": "object",
+  "required": ["name", "geometry", "conditions", "solver"],
+  "properties": {
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "geometry": {
+      "type": "object",
+      "required": ["airfoil"],
+      "properties": {
+        "airfoil": { "type": "string", "description": "NACA 4-digit or file path" },
+        "span": { "type": "number" },
+        "chord": { "type": "number" }
+      }
+    },
+    "conditions": {
+      "type": "object",
+      "required": ["reynolds", "mach", "alpha"],
+      "properties": {
+        "reynolds": { "type": "number" },
+        "mach": { "type": "number" },
+        "alpha": {
+          "oneOf": [
+            { "type": "number" },
+            { "type": "array", "items": { "type": "number" } }
+          ]
+        },
+        "altitude_m": { "type": "number" }
+      }
+    },
+    "solver": {
+      "type": "string",
+      "enum": ["aerosandbox", "neuralfoil", "openfoam", "su2"]
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "plots": { "type": "array", "items": { "type": "string" } },
+        "csv": { "type": "boolean" }
+      }
+    }
+  }
+}

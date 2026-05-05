@@ -1,0 +1,1 @@
+Read CLAUDE.md end-to-end. List every file that will be touched by the requested change, grouped by type (new / modify / delete). Propose a numbered step-by-step plan. Do not make any changes yet — wait for explicit approval.

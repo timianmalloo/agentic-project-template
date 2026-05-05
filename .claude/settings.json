@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "defaultMode": "ask",
+    "allow": [
+      "Bash(git *)",
+      "Bash(dotnet build*)",
+      "Bash(dotnet test*)",
+      "Bash(uv run *)",
+      "Bash(cargo build*)",
+      "Bash(cargo test*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [{ "type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && ([ -f Makefile ] && make lint 2>/dev/null || true)" }]
+      }
+    ]
+  }
+}
